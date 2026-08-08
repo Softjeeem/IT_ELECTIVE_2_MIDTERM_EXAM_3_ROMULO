@@ -1,0 +1,195 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login</title>
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+            body {
+                height: 100vh;
+                margin: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #0f172a;
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            .card-login {
+                width: 360px;
+                padding: 30px;
+                border-radius: 12px;
+                background: #111827;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            }
+
+            .title {
+                font-size: 22px;
+                font-weight: 600;
+                text-align: center;
+                color: #fff;
+            }
+
+            .subtitle {
+                text-align: center;
+                font-size: 13px;
+                color: #9ca3af;
+                margin-bottom: 25px;
+            }
+
+            .form-control {
+                background: #1f2937;
+                border: none;
+                color: #fff;
+                height: 45px;
+            }
+
+                .form-control::placeholder {
+                    color: #6b7280;
+                }
+
+            .form-label {
+                color: #9ca3af;
+                font-size: 13px;
+            }
+
+            .btn-login {
+                width: 100%;
+                height: 45px;
+                background: #2563eb;
+                border: none;
+                color: #fff;
+                font-weight: 500;
+                border-radius: 8px;
+            }
+
+                .btn-login:hover {
+                    background: #1d4ed8;
+                }
+
+            .divider {
+                text-align: center;
+                color: #6b7280;
+                margin: 20px 0;
+                font-size: 13px;
+            }
+
+            .register {
+                text-align: center;
+                font-size: 13px;
+                color: #9ca3af;
+            }
+
+                .register a {
+                    color: #3b82f6;
+                    text-decoration: none;
+                }
+
+            .logo {
+                text-align: center;
+                font-size: 30px;
+                margin-bottom: 10px;
+            }
+
+         
+            .input-wrapper {
+                position: relative;
+            }
+
+                .input-wrapper .form-control {
+                    padding-right: 45px;
+                }
+
+            .toggle-password {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+                color: #9ca3af;
+                font-size: 16px;
+            }
+
+                .toggle-password:hover {
+                    color: #fff;
+                }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-login">
+
+        <div class="logo">🏢</div>
+
+        <div class="title">Visitor Pass Monitoring</div>
+        <div class="subtitle">Secure access to your dashboard</div>
+
+        <form asp-action="Login" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input name="username"
+                       class="form-control"
+                       placeholder="Enter your username" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+
+              
+                <div class="input-wrapper">
+                    <input id="password"
+                           name="password"
+                           type="password"
+                           class="form-control"
+                           placeholder="Enter your password" />
+
+                    <i id="eyeIcon"
+                       class="fa-solid fa-eye toggle-password"
+                       onclick="togglePassword()"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+
+        </form>
+
+        <div class="divider">or</div>
+
+        <div class="register">
+            Don't have an account? <br />
+            <a asp-controller="Account" asp-action="Register">Register here</a>
+        </div>
+
+    </div>
+
+    <script>
+            function togglePassword() {
+                var input = document.getElementById("password");
+                var icon = document.getElementById("eyeIcon");
+
+                if (input.type === "password") {
+                    input.type = "text";
+                    icon.classList.remove("fa-eye");
+                    icon.classList.add("fa-eye-slash");
+                } else {
+                    input.type = "password";
+                    icon.classList.remove("fa-eye-slash");
+                    icon.classList.add("fa-eye");
+                }
+            }
+    </script>
+
+</body>
+</html>

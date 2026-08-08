@@ -1,0 +1,136 @@
+﻿@model List<VisitorPassMonitoringSystem.Models.Visitor>
+
+@{
+ViewData["Title"] = "Visitor Monitoring";
+}
+
+<div class="card-custom">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <div class="title">
+        Visitor Monitoring
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Register Visitor
+    </a>
+
+</div>
+
+<form method="get" class="search-box">
+
+    <div class="input-group">
+
+        <input type="text"
+               name="searchTerm"
+               class="form-control"
+               placeholder="Search by visitor, company, pass number..." />
+
+        <button type="submit"
+                class="btn btn-primary">
+            Search
+        </button>
+
+    </div>
+
+</form>
+
+@if (!Model.Any())
+{
+    <div class="empty-message">
+        No visitors registered yet.
+    </div>
+}
+else
+{
+    <table class="table table-borderless">
+
+        <thead>
+            <tr>
+                <th>Pass Number</th>
+                <th>Visitor</th>
+                <th>Company</th>
+                <th>Person To Visit</th>
+                <th>Entry Time</th>
+                <th>Exit Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var visitor in Model)
+            {
+                <tr>
+
+                    <td>@visitor.PassNumber</td>
+
+                    <td>
+                        @visitor.FirstName @visitor.LastName
+                    </td>
+
+                    <td>@visitor.Company</td>
+
+                    <td>@visitor.PersonToVisit</td>
+
+                    <td>
+                        @visitor.EntryDateTime.ToString("MMM dd, yyyy hh:mm tt")
+                    </td>
+
+                    <td>
+                        @(visitor.ExitDateTime?.ToString("MMM dd, yyyy hh:mm tt") ?? "-")
+                    </td>
+
+                    <td>
+
+                        @if (visitor.Status == "Inside Building")
+                        {
+                            <span class="badge bg-success">
+                                Inside Building
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Left Building
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="Details"
+                           asp-route-id="@visitor.Id"
+                           class="btn btn-sm btn-info">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@visitor.Id"
+                           class="btn btn-sm btn-warning">
+                            Edit
+                        </a>
+
+                        @if (visitor.Status == "Inside Building")
+                        {
+                            <a asp-action="Exit"
+                               asp-route-id="@visitor.Id"
+                               class="btn btn-sm btn-danger">
+                                Exit
+                            </a>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+}
+
+</div>

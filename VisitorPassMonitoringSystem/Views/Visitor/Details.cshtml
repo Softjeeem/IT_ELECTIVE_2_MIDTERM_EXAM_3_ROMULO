@@ -1,0 +1,97 @@
+﻿@model VisitorPassMonitoringSystem.Models.Visitor
+
+@{
+    ViewData["Title"] = "Visitor Details";
+}
+
+<div class="card-custom">
+
+@if (Model == null)
+{
+    <h4 class="text-center">Visitor not found.</h4>
+
+    <a asp-action="Index" class="btn btn-custom w-100 mt-3">
+        Back
+    </a>
+}
+else
+{
+    <h2 class="text-center mb-4">Visitor Details</h2>
+
+    <div class="detail-row">
+        <span class="label">Pass Number:</span>
+        @Model.PassNumber
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Name:</span>
+        @Model.FirstName @Model.LastName
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Company:</span>
+        @Model.Company
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Contact Number:</span>
+        @Model.ContactNumber
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Person To Visit:</span>
+        @Model.PersonToVisit
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Department:</span>
+        @Model.Department
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Purpose:</span>
+        @Model.Purpose
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Entry Date & Time:</span>
+        @Model.EntryDateTime
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Exit Date & Time:</span>
+        @(Model.ExitDateTime?.ToString() ?? "Still Inside")
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Status:</span>
+        @Model.Status
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Valid ID Presented:</span>
+        @(Model.ValidIdPresented ? "Yes" : "No")
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Notes:</span>
+        @Model.Notes
+    </div>
+
+    <a asp-action="Index" class="btn btn-custom w-100 mt-4">
+        Back to List
+    </a>
+}
+
+</div>
+
+<style>
+    .detail-row {
+        margin-bottom: 10px;
+    }
+
+    .label {
+        font-weight: bold;
+        margin-right: 5px;
+    }
+</style>
